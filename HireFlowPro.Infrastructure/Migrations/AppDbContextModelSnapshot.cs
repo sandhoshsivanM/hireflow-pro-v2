@@ -17,6 +17,34 @@ namespace HireFlowPro.Infrastructure.Migrations
 #pragma warning disable 612, 618
             modelBuilder.HasAnnotation("ProductVersion", "10.0.3");
 
+            modelBuilder.Entity("HireFlowPro.Core.Entities.AIUsage", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("INTEGER");
+
+                    b.Property<DateTime>("CreatedAt")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("TEXT")
+                        .HasDefaultValueSql("CURRENT_TIMESTAMP");
+
+                    b.Property<string>("Feature")
+                        .IsRequired()
+                        .HasMaxLength(50)
+                        .HasColumnType("TEXT");
+
+                    b.Property<int>("UserId")
+                        .HasColumnType("INTEGER");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("UserId", "CreatedAt");
+
+                    b.HasIndex("UserId", "Feature");
+
+                    b.ToTable("AIUsages");
+                });
+
             modelBuilder.Entity("HireFlowPro.Core.Entities.Application", b =>
                 {
                     b.Property<int>("Id")
@@ -357,6 +385,17 @@ namespace HireFlowPro.Infrastructure.Migrations
                     b.ToTable("Users");
                 });
 
+            modelBuilder.Entity("HireFlowPro.Core.Entities.AIUsage", b =>
+                {
+                    b.HasOne("HireFlowPro.Core.Entities.User", "User")
+                        .WithMany("AIUsages")
+                        .HasForeignKey("UserId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.Navigation("User");
+                });
+
             modelBuilder.Entity("HireFlowPro.Core.Entities.Application", b =>
                 {
                     b.HasOne("HireFlowPro.Core.Entities.User", "User")
@@ -421,6 +460,8 @@ namespace HireFlowPro.Infrastructure.Migrations
 
             modelBuilder.Entity("HireFlowPro.Core.Entities.User", b =>
                 {
+                    b.Navigation("AIUsages");
+
                     b.Navigation("Applications");
 
                     b.Navigation("PasswordResets");
